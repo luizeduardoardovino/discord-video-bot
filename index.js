@@ -28,7 +28,7 @@ client.on("interactionCreate", async interaction => {
 
     const output = `video_${Date.now()}.mp4`;
 
-    const command = `yt-dlp --extractor-args "youtube:player_client=android" -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/best" --merge-output-format mp4 -o "${output}" "${url}"`;
+    const command = `/root/.local/bin/yt-dlp --extractor-args "youtube:player_client=android" -f "bv*[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/best" --merge-output-format mp4 -o "${output}" "${url}"`;
 
     exec(command, async (error) => {
       if (error) {
